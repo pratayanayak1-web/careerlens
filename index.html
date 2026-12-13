@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CareerLens: admissions, student success and career intelligence</title>
+<meta name="claude:search" content="CareerLens is an education and career platform for students and colleges. It has an admission chatbot, student records with performance prediction, a resume analyzer, career recommendations, a learning path planner and interview practice. Indigo dashboard with sidebar, light and dark modes; similar to a student information system with a career coach.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef1f8;--panel:#fff;--ink:#151b3a;--mute:#5b6485;--line:#dde2f0;--accent:#4f46e5;--on:#fff;--amber:#f59e0b;--good:#059669;--bad:#dc2626;--bar:#e4e8f5;--side:#151b3a;--sideink:#c9cfee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1127;--panel:#151b3a;--ink:#e8ebff;--mute:#98a2d0;--line:#262e57;--accent:#818cf8;--on:#0d1127;--bar:#262e57;--side:#090c1d;--good:#34d399;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#0d1127;--panel:#151b3a;--ink:#e8ebff;--mute:#98a2d0;--line:#262e57;--accent:#818cf8;--on:#0d1127;--bar:#262e57;--side:#090c1d;--good:#34d399;--bad:#f87171}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Sora,system-ui,-apple-system,Segoe UI,sans-serif}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--side);color:var(--sideink);padding:24px 14px;position:sticky;top:0;height:100vh;align-self:start}
+.brand{font-weight:800;font-size:1.45rem;color:#fff;padding:0 10px 18px}.brand small{display:block;font-weight:400;font-size:.78rem;color:var(--sideink);margin-top:2px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;color:var(--sideink);display:flex;flex-direction:column;line-height:1.25}
+nav button b{font-weight:600;color:#fff}nav button span{font-size:.75rem;opacity:.75}
+nav button:hover{background:#ffffff14}nav button.on{background:var(--accent)}nav button.on b,nav button.on span{color:var(--on)}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+main{padding:30px clamp(16px,4vw,44px) 70px;max-width:1040px;width:100%}
+h1{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.1rem;margin:0 0 10px}h3{margin:14px 0 4px;font-size:1rem}
+.lede{color:var(--mute);margin:0 0 20px;max-width:60ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:1.9rem;display:block;line-height:1.1}.stat span{color:var(--mute);font-size:.85rem}
+input,select,textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+input[type=range]{padding:0;accent-color:var(--accent)}textarea{min-height:170px;resize:vertical}
+label{font-size:.85rem;color:var(--mute);display:block;margin-bottom:3px}
+button.pri,button.sec{font:inherit;font-weight:600;border-radius:10px;padding:10px 16px;cursor:pointer;border:1px solid var(--accent)}
+button.pri{background:var(--accent);color:var(--on)}button.sec{background:transparent;color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:3px 11px;border-radius:99px;border:1px solid var(--line);font-size:.85rem;background:var(--bg)}
+.chip.miss{border-color:var(--amber);color:var(--amber)}.chip.ok{border-color:var(--good);color:var(--good)}
+.chat{height:340px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.msg{max-width:82%;padding:9px 13px;border-radius:14px}.bot{background:var(--bg);border:1px solid var(--line);align-self:flex-start}.me{background:var(--accent);color:var(--on);align-self:flex-end}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
+.wrap{overflow-x:auto}
+.badge{padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600;border:1px solid currentColor}.good{color:var(--good)}.warn{color:var(--amber)}.bad{color:var(--bad)}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--bar) 0);display:grid;place-items:center;flex:none}
+.ring i{font-style:normal;font-weight:800;font-size:1.9rem;width:116px;height:116px;border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.bar{height:9px;background:var(--bar);border-radius:6px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent)}
+.rh{display:flex;justify-content:space-between;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.flex{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.small{color:var(--mute);font-size:.85rem}ul,ol{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+.empty{text-align:center;padding:30px 10px;color:var(--mute)}
+@media (max-width:820px){.app{display:block}aside{position:sticky;height:auto;z-index:5;padding:10px 8px}.brand{display:none}nav{flex-direction:row;overflow-x:auto}nav button{flex:none}nav button span{display:none}.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="brand">CareerLens<small>Student success suite</small></div><nav id="nav"></nav></aside>
+<main>
+
+<section class="view" id="v-adm">
+<h1>Admission assistant</h1><p class="lede">Ask about courses, eligibility, fees, deadlines and more. It answers from the institute’s knowledge base (sample data for the demo).</p>
+<div class="card"><div class="chat" id="chat" aria-live="polite"></div>
+<div class="chips" id="sug" style="margin-top:10px"></div>
+<form id="cf" class="row"><input id="cq" placeholder="Type your question" style="flex:1;min-width:200px" aria-label="Your question"><button class="pri">Ask</button></form></div>
+</section>
+
+<section class="view" id="v-stu" hidden>
+<h1>Student management</h1><p class="lede">Keep student records in one place. Each student gets an automatic risk status from the prediction model.</p>
+<div class="grid" id="stats"></div>
+<div class="card"><h2>Add a student</h2>
+<form id="sf" class="grid">
+<div><label for="f-n">Name</label><input id="f-n" required></div>
+<div><label for="f-p">Programme</label><select id="f-p"><option>B.Tech CSE</option><option>B.Tech AI &amp; DS</option><option>BBA</option><option>M.Sc. Data Science</option></select></div>
+<div><label for="f-a">Attendance %</label><input id="f-a" type="number" min="0" max="100" value="75" required></div>
+<div><label for="f-m">Internal marks %</label><input id="f-m" type="number" min="0" max="100" value="60" required></div>
+<div><label for="f-s">Assignments done %</label><input id="f-s" type="number" min="0" max="100" value="70" required></div>
+<div><label for="f-h">Study hours/day</label><input id="f-h" type="number" min="0" max="12" step="0.5" value="3" required></div>
+<div><label for="f-b">Backlogs</label><input id="f-b" type="number" min="0" max="10" value="0" required></div>
+<div style="align-self:end"><button class="pri" style="width:100%">Add student</button></div>
+</form></div>
+<div class="card wrap"><table><thead><tr><th>Name</th><th>Programme</th><th>Attend.</th><th>Marks</th><th>Pass chance</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section class="view" id="v-perf" hidden>
+<h1>Performance prediction</h1><p class="lede">A logistic regression model estimates the chance a student finishes the term in good standing. Move the sliders or open a student from the records.</p>
+<div class="card two"><div id="sl"></div>
+<div><div class="flex"><div class="ring" id="ring"><i id="pv">0%</i></div><div><h2 id="pst" style="margin:0">Status</h2><p class="small" id="pnote"></p></div></div>
+<h3>What moves the result</h3><div id="fac"></div></div></div>
+<p class="small">Model trained on 1,500 synthetic records (82% test accuracy). Treat it as a conversation starter, not a verdict.</p>
+</section>
+
+<section class="view" id="v-res" hidden>
+<h1>Resume analyzer</h1><p class="lede">Paste a resume to get a score, spot gaps and detect skills. This also powers the career, learning and interview tools.</p>
+<div class="card"><label for="resume">Resume text (stays in your browser)</label><textarea id="resume" placeholder="Paste your resume here"></textarea>
+<div class="row"><button class="pri" id="go">Analyze resume</button><button class="sec" id="sample">Use a sample</button></div></div>
+<div id="rout" hidden><div class="card two"><div class="flex"><div class="ring" id="rring"><i id="rsc">0</i></div><div><h2 style="margin:0">Resume score</h2><p class="small">Out of 100</p></div></div><div><h2>How to improve</h2><div id="tips"></div></div></div>
+<div class="card"><h2>Skills detected</h2><div class="chips" id="skills"></div></div></div>
+</section>
+
+<section class="view" id="v-car" hidden><h1>Career recommendations</h1><p class="lede">Roles ranked by how much of their required skill set your resume already shows.</p><div id="car"></div></section>
+<section class="view" id="v-path" hidden><h1>Learning path</h1><p class="lede">A phased plan to close the gap for the role you pick.</p>
+<div class="card"><label for="tr">Target role</label><select id="tr"></select><div id="pl" style="margin-top:8px"></div></div></section>
+<section class="view" id="v-int" hidden><h1>Interview practice</h1><p class="lede">Answer a question in your own words and get instant feedback on structure, detail and keywords.</p>
+<div class="card"><label for="ir">Role</label><select id="ir"></select>
+<h2 id="iq" style="margin-top:16px"></h2><textarea id="ans" placeholder="Write your answer. Try: situation, what you did, and the result."></textarea>
+<div class="row"><button class="pri" id="fbk">Get feedback</button><button class="sec" id="nxt">Next question</button></div><div id="ifb" style="margin-top:12px"></div></div></section>
+
+</main></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const VIEWS=[["adm","Admissions","AI admission assistant"],["stu","Students","Smart management"],["perf","Performance","Outcome prediction"],["res","Resume","Resume analyzer"],["car","Careers","Recommendations"],["path","Learning path","Personalized plan"],["int","Interview","Practice assistant"]];
+$("#nav").innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}"><b>${v[1]}</b><span>${v[2]}</span></button>`).join("");
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)};
+function show(id){$$(".view").forEach(v=>v.hidden=v.id!=="v-"+id);$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));scrollTo(0,0);
+ ({stu:renderStu,car:renderCar,path:renderPath,int:renderInt})[id]?.()}
+
+/* ---------- 1. Admission assistant (TF-IDF retrieval) ---------- */
+const KB=[
+["course courses programme programmes offered degree btech bba msc","We offer B.Tech (CSE, AI & Data Science), BBA and M.Sc. Data Science. Each programme runs on a semester system with a final-year project and an internship."],
+["eligible eligibility qualification requirement criteria marks percentage","B.Tech needs 10+2 with Physics, Mathematics and at least 60% marks. BBA needs 10+2 in any stream with 50%. M.Sc. Data Science needs a bachelor’s degree with 55%."],
+["fee fees cost tuition price semester annual","Sample annual tuition: B.Tech ₹1,40,000, BBA ₹90,000, M.Sc. Data Science ₹1,10,000. Hostel and exam fees are charged separately."],
+["deadline date last apply application closing","Applications for the 2027 intake close on 30 June 2027. Early applicants before 31 March 2027 get a waived application fee."],
+["document documents certificate required upload submit papers","Keep these ready: Class 10 and 12 marksheets, ID proof, passport photo, entrance score card, and a transfer certificate."],
+["scholarship scholarships financial aid waiver merit","Merit scholarships cover 25% to 100% of tuition for top entrance scorers. Need-based aid is available with income proof. Apply with your admission form."],
+["hostel accommodation stay room mess campus","Separate hostels for men and women offer shared and single rooms, Wi-Fi and a mess. Rooms are allotted after fee payment."],
+["placement placements job recruiters package salary career","About 85% of eligible students were placed last year. The career cell runs resume workshops, mock interviews and campus drives from the sixth semester."],
+["entrance exam test jee admission process selection how apply steps","Apply online, upload documents, take the institute entrance test or submit a valid score, then check the merit list and pay the fee to confirm your seat."],
+["contact email phone helpline office reach counsellor","Write to admissions@example.edu or call the helpline on weekdays, 10 am to 5 pm."],
+["refund cancel withdraw cancellation","Seat cancellation before 31 July gives a refund of fees minus ₹5,000 processing charge. After that, refunds follow the published slab."]];
+const STOP=new Set("the and for are you can what how does about with from your that this have has was will who which when where please tell".split(" "));
+const tok=t=>(t.toLowerCase().match(/[a-z0-9.+]+/g)||[]).map(w=>w.replace(/s$/,"")).filter(w=>w.length>2&&!STOP.has(w));
+const docs=KB.map(k=>tok(k[0]+" "+k[1])),dfc={};docs.forEach(d=>new Set(d).forEach(w=>dfc[w]=(dfc[w]||0)+1));
+const idf=w=>Math.log((docs.length+1)/((dfc[w]||0)+1))+1;
+const vec=ws=>{const v={};ws.forEach(w=>v[w]=(v[w]||0)+idf(w));return v};const dv=docs.map(vec);
+const cos=(a,b)=>{let d=0,na=0,nb=0;for(const k in a){na+=a[k]**2;if(b[k])d+=a[k]*b[k]}for(const k in b)nb+=b[k]**2;return d/(Math.sqrt(na*nb)||1)};
+function answer(q){const qv=vec(tok(q));let s=0,b=-1;dv.forEach((v,i)=>{const c=cos(qv,v);if(c>s){s=c;b=i}});
+ return s>.05?KB[b][1]:"I don’t have that yet. Try asking about courses, eligibility, fees, deadlines, documents, scholarships, hostel or placements, or email admissions@example.edu."}
+function say(t,me){const d=document.createElement("div");d.className="msg "+(me?"me":"bot");d.textContent=t;$("#chat").append(d);$("#chat").scrollTop=1e5}
+function ask(q){if(!q.trim())return;say(q,1);say(answer(q))}
+say("Hi! I’m the admission assistant. What would you like to know?");
+const SUG=["What courses do you offer?","Am I eligible for B.Tech?","What are the fees?","Which documents do I need?","How do I get a scholarship?","What is the last date to apply?"];
+$("#sug").innerHTML=SUG.map(s=>`<button class="chip" style="cursor:pointer;color:inherit">${s}</button>`).join("");
+$("#sug").onclick=e=>{if(e.target.tagName==="BUTTON")ask(e.target.textContent)};
+$("#cf").onsubmit=e=>{e.preventDefault();ask($("#cq").value);$("#cq").value=""};
+
+/* ---------- 3. Performance model (coefficients from ml/train_model.py) ---------- */
+const M={mean:[77.441,64.5908,74.2688,3.5329,0.7242],scale:[13.3578,15.3127,16.2581,1.5863,0.8543],coef:[1.2267,1.7358,0.6929,0.7898,-1.2289],b:1.0432};
+const FE=[["Attendance %",30,100,1,78,"Raise attendance toward 85% or more."],["Internal marks %",15,100,1,64,"Revise topics from the weakest internal tests."],["Assignments done %",0,100,1,74,"Submit the pending assignments this week."],["Study hours per day",0,10,.5,3.5,"Add one focused study hour each day."],["Backlogs",0,6,1,1,"Clear backlog subjects first."]];
+function predict(x){const c=x.map((v,i)=>M.coef[i]*(v-M.mean[i])/M.scale[i]);return{p:1/(1+Math.exp(-(M.b+c.reduce((a,b)=>a+b,0)))),c}}
+const status=p=>p>=.7?["On track","good"]:p>=.45?["Watch","warn"]:["At risk","bad"];
+$("#sl").innerHTML=FE.map((f,i)=>`<label for="s${i}">${f[0]}: <b id="o${i}"></b></label><input id="s${i}" type="range" min="${f[1]}" max="${f[2]}" step="${f[3]}" value="${f[4]}" style="margin-bottom:12px">`).join("");
+function upd(){const x=FE.map((_,i)=>+$("#s"+i).value);x.forEach((v,i)=>$("#o"+i).textContent=v);
+ const r=predict(x),pc=Math.min(99,Math.max(1,Math.round(r.p*100))),st=status(r.p);$("#ring").style.setProperty("--p",pc);$("#pv").textContent=pc+"%";
+ $("#pst").textContent=st[0];$("#pst").className=st[1];$("#pnote").textContent="Estimated chance of finishing in good standing.";
+ const idx=r.c.map((v,i)=>i).sort((a,b)=>r.c[a]-r.c[b]);
+ $("#fac").innerHTML=idx.map(i=>{const v=r.c[i],w=Math.min(100,Math.abs(v)*40);return `<div class="rh"><span>${FE[i][0]}</span><span class="${v<0?"bad":"good"}">${v<0?"":"+"}${v.toFixed(2)}</span></div><div class="bar"><i style="width:${w}%;background:var(--${v<0?"bad":"good"})"></i></div>`}).join("")+
+ (r.c[idx[0]]<0?`<p><b>Next step:</b> ${FE[idx[0]][5]}</p>`:"<p>Every factor is helping. Keep it up.</p>")}
+$$("#sl input").forEach(i=>i.oninput=upd);upd();
+
+/* ---------- 2. Student management ---------- */
+const SEED=[{n:"Aarav Sen",p:"B.Tech CSE",x:[88,72,85,4,0]},{n:"Diya Roy",p:"BBA",x:[76,62,72,3,1]},{n:"Kabir Das",p:"B.Tech AI & DS",x:[82,64,80,3,1]},{n:"Meera Nair",p:"M.Sc. Data Science",x:[66,52,60,2,1]}];
+let ST;try{ST=JSON.parse(localStorage.getItem("cl_st"))||structuredClone(SEED)}catch(e){ST=structuredClone(SEED)}
+const save=()=>{try{localStorage.setItem("cl_st",JSON.stringify(ST))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function renderStu(){const pr=ST.map(s=>predict(s.x).p),risk=pr.filter(p=>p<.45).length,n=ST.length||1;
+ $("#stats").innerHTML=[[ST.length,"Students"],[Math.round(ST.reduce((a,s)=>a+s.x[0],0)/n)+"%","Average attendance"],[Math.round(100*pr.reduce((a,b)=>a+b,0)/n)+"%","Average pass chance"],[risk,"At risk"]].map(a=>`<div class="stat"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
+ $("#tb").innerHTML=ST.map((s,i)=>{const p=pr[i],st=status(p);return `<tr><td>${esc(s.n)}</td><td>${esc(s.p)}</td><td>${s.x[0]}%</td><td>${s.x[1]}%</td><td>${Math.min(99,Math.max(1,Math.round(p*100)))}%</td><td><span class="badge ${st[1]}">${st[0]}</span></td><td><button class="sec" data-o="${i}" style="padding:4px 10px">Analyze</button> <button class="sec" data-d="${i}" style="padding:4px 10px">Remove</button></td></tr>`}).join("")||'<tr><td colspan="7" class="empty">No students yet. Add one above.</td></tr>'}
+$("#tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.d){ST.splice(+b.dataset.d,1);save();renderStu()}else if(b.dataset.o){ST[+b.dataset.o].x.forEach((v,i)=>$("#s"+i).value=v);upd();show("perf")}};
+$("#sf").onsubmit=e=>{e.preventDefault();ST.push({n:$("#f-n").value.trim(),p:$("#f-p").value,x:["a","m","s","h","b"].map(k=>+$("#f-"+k).value)});save();$("#f-n").value="";renderStu()};
+
+/* ---------- 4. Resume analyzer ---------- */
+const ROLES={"Data Analyst":{python:3,sql:3,excel:2,"power bi":2,tableau:2,statistics:3,"data visualization":2,pandas:2},
+"Machine Learning Engineer":{python:3,"machine learning":3,tensorflow:2,pytorch:2,"scikit-learn":2,statistics:2,"deep learning":2,sql:1,docker:1,git:1},
+"Web Developer":{html:3,css:3,javascript:3,react:2,"node.js":2,git:2,"rest api":2,typescript:1,sql:1},
+"Backend Developer":{python:2,java:2,sql:3,"rest api":3,docker:2,git:2,mongodb:1,"node.js":2,linux:1},
+"Bioinformatics Analyst":{python:3,r:2,blast:2,genomics:3,linux:2,statistics:2,biopython:2,"data visualization":1},
+"Digital Marketer":{seo:3,"google analytics":3,"content marketing":3,"social media":2,"email marketing":2,copywriting:2,canva:1},
+"Cybersecurity Analyst":{networking:3,linux:3,"incident response":2,python:2,"penetration testing":2,siem:2,cryptography:1},
+"UI/UX Designer":{figma:3,"user research":3,wireframing:3,prototyping:2,"design systems":2,html:1,css:1}};
+const ALL=[...new Set(Object.values(ROLES).flatMap(r=>Object.keys(r)))],WEEKS={3:4,2:3,1:2};
+const VERBS="built developed designed led analyzed implemented created managed improved reduced increased automated deployed researched presented optimized trained collaborated".split(" ");
+const SAMPLE=`Aditi Sharma | aditi@example.com | Kolkata, West Bengal
+Education
+B.Sc. Statistics, University of Calcutta
+Experience
+Data Intern, RetailCo. Analyzed sales data with Python and pandas, built dashboards in Power BI and reduced weekly reporting time.
+Projects
+Built a customer churn model with scikit-learn and presented findings to managers. Created a SQL database. Used Git and Excel daily.
+Skills
+Python, SQL, pandas, statistics, Power BI, Excel, Git, data visualization`;
+const S={found:[],role:"",ranked:[]};
+const has=(t,s)=>new RegExp("(^|[^a-z0-9+#.])"+s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![a-z0-9+#])").test(t);
+function ring(el,p){el.style.setProperty("--p",p)}
+function analyze(){const raw=$("#resume").value.trim();if(raw.length<40){alert("Paste at least a few lines of your resume first.");return}
+ const t=raw.toLowerCase();S.found=ALL.filter(s=>has(t,s));let sc=0;const tips=[],words=raw.split(/\s+/).length;
+ if(/@/.test(raw)&&/\+?\d[\d\s-]{8,}/.test(raw))sc+=10;else tips.push("Add an email and phone number at the top.");
+ [["education",/education|b\.?sc|m\.?sc|b\.?tech|degree/],["experience",/experience|intern|employment/],["projects",/project/],["skills",/skills|technologies/]].forEach(([n,re])=>re.test(t)?sc+=10:tips.push("Add a clear "+n+" section."));
+ const v=VERBS.filter(x=>t.includes(x)).length;sc+=Math.min(20,v*4);if(v<5)tips.push("Start bullets with action verbs such as built, analyzed or reduced.");
+ const nums=(raw.match(/\d+(\.\d+)?\s?(%|x|\+)|\b\d{2,}\b/g)||[]).length;sc+=Math.min(15,nums*5);if(nums<3)tips.push("Add measurable results, for example “cut setup time by 40%”.");
+ if(words>=60&&words<=700)sc+=15;else tips.push(words<60?"Your resume is short. Add detail on projects and results.":"Trim the resume to under 700 words.");
+ sc+=Math.min(15,S.found.length*2);if(S.found.length<5)tips.push("List more concrete tools and skills.");
+ sc=Math.min(100,sc);$("#rsc").textContent=sc;ring($("#rring"),sc);
+ $("#tips").innerHTML=tips.length?"<ul>"+tips.map(x=>`<li>${x}</li>`).join("")+"</ul>":"<p>Strong resume. Tailor it to each role you apply for.</p>";
+ $("#skills").innerHTML=S.found.length?S.found.map(s=>`<span class="chip ok">${s}</span>`).join(""):'<span class="small">No known skills detected. Add a Skills section.</span>';
+ S.ranked=Object.entries(ROLES).map(([n,w])=>{const tot=Object.values(w).reduce((a,b)=>a+b,0),got=Object.entries(w).filter(([s])=>S.found.includes(s)).reduce((a,[,x])=>a+x,0);return{n,pct:Math.round(100*got/tot)}}).sort((a,b)=>b.pct-a.pct);
+ S.role=S.ranked[0].n;$("#rout").hidden=false}
+$("#go").onclick=analyze;$("#sample").onclick=()=>{$("#resume").value=SAMPLE;analyze()};
+
+/* ---------- 5. Careers ---------- */
+const needResume=`<div class="card empty">Analyze a resume first so we can match your skills.<div class="row" style="justify-content:center"><button class="pri" onclick="show('res')">Go to resume analyzer</button></div></div>`;
+function renderCar(){if(!S.ranked.length){$("#car").innerHTML=needResume;return}
+ $("#car").innerHTML=`<div class="card">`+S.ranked.map(r=>`<div class="rh"><span>${r.n}</span><span>${r.pct}%</span></div><div class="bar"><i style="width:${r.pct}%"></i></div>`).join("")+`</div>`+
+ S.ranked.slice(0,3).map((r,k)=>{const w=ROLES[r.n],have=Object.keys(w).filter(s=>S.found.includes(s)),miss=Object.keys(w).filter(s=>!S.found.includes(s));
+ return `<div class="card"><h2>${k+1}. ${r.n} (${r.pct}% match)</h2><p class="small">You have</p><div class="chips">${have.map(s=>`<span class="chip ok">${s}</span>`).join("")||"<span class='small'>nothing yet</span>"}</div><p class="small">To build</p><div class="chips">${miss.map(s=>`<span class="chip miss">${s}</span>`).join("")||"<span class='small'>nothing, you’re ready</span>"}</div><div class="row"><button class="sec" data-r="${r.n}">Plan this role</button></div></div>`}).join("")}
+$("#car").onclick=e=>{const b=e.target.closest("[data-r]");if(b){S.role=b.dataset.r;show("path")}};
+
+/* ---------- 6. Learning path ---------- */
+$("#tr").innerHTML=Object.keys(ROLES).map(r=>`<option>${r}</option>`).join("");$("#tr").onchange=()=>{S.role=$("#tr").value;renderPath()};
+function renderPath(){if(S.role)$("#tr").value=S.role;const role=$("#tr").value,w=ROLES[role];
+ const miss=Object.entries(w).filter(([s])=>!S.found.includes(s)).sort((a,b)=>b[1]-a[1]),have=Object.keys(w).filter(s=>S.found.includes(s));
+ let wk=0;const ph=[["Foundations",3],["Core tools",2],["Polish",1]].map(([n,v])=>[n,miss.filter(m=>m[1]===v)]).filter(p=>p[1].length);
+ $("#pl").innerHTML=(S.found.length?`<p class="small">Already covered: ${have.map(s=>`<span class="chip ok">${s}</span>`).join(" ")||"none yet"}</p>`:`<p class="small">Tip: analyze a resume first for a personalized plan. Showing the full path.</p>`)+
+ ph.map(([n,it])=>`<h3>${n}</h3><ul>`+it.map(([s,v])=>{const a=wk+1;wk+=WEEKS[v];return `<li><b>${s}</b>: weeks ${a}–${wk}. Learn the basics, then use it in one small project.</li>`}).join("")+"</ul>").join("")+
+ (miss.length?`<h3>Capstone</h3><p>Weeks ${wk+1}–${wk+2}: combine these skills in one portfolio project and publish it on GitHub. Total: about ${wk+2} weeks.</p>`:"<p>You already show every core skill. Build a portfolio project and start applying.</p>")}
+
+/* ---------- 7. Interview practice ---------- */
+const HR=["Tell me about yourself and why you want to work as a {r}.","Describe a challenge you faced in a project and how you solved it.","Tell me about a time you worked in a team and disagreed. What happened?"];
+let QS=[],qi=0;$("#ir").innerHTML=Object.keys(ROLES).map(r=>`<option>${r}</option>`).join("");
+function buildQ(){const r=$("#ir").value;QS=HR.map(q=>q.replace("{r}",r)).concat(Object.entries(ROLES[r]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([s])=>`Explain ${s} and describe where you have used it, or would use it, as a ${r}.`));qi=0;showQ()}
+const showQ=()=>{$("#iq").textContent=QS[qi];$("#ans").value="";$("#ifb").innerHTML=""};
+function renderInt(){if(S.role&&$("#ir").value!==S.role&&!QS.length)$("#ir").value=S.role;if(!QS.length)buildQ()}
+$("#ir").onchange=buildQ;$("#nxt").onclick=()=>{qi=(qi+1)%QS.length;showQ()};
+$("#fbk").onclick=()=>{const a=$("#ans").value.trim(),l=a.toLowerCase(),w=a.split(/\s+/).filter(Boolean).length,r=$("#ir").value;if(!w){$("#ifb").innerHTML="<p>Write an answer first.</p>";return}
+ let sc=0;const tp=[];
+ if(w>=40)sc+=3;else tp.push("Aim for at least 40 words so you can give detail.");
+ const kw=Object.keys(ROLES[r]).filter(s=>has(l,s)).length;sc+=Math.min(3,kw);if(kw<2)tp.push("Mention specific tools or skills for this role.");
+ if(/\b(when|while|during|at my|in my|for a)\b/.test(l))sc+=1;else tp.push("Set the scene: where and when did this happen?");
+ if(/\bi (built|used|led|created|analy|wrote|designed|decided|tested|fixed|learned)/.test(l))sc+=1.5;else tp.push("Say what you personally did, starting with “I”.");
+ if(/result|improved|reduced|increased|%|\d/.test(l))sc+=1.5;else tp.push("End with a result, ideally with a number.");
+ sc=Math.round(sc);$("#ifb").innerHTML=`<div class="rh"><span>Answer score</span><span>${sc}/10</span></div><div class="bar"><i style="width:${sc*10}%"></i></div>`+(tp.length?"<ul>"+tp.map(x=>`<li>${x}</li>`).join("")+"</ul>":"<p>Well structured. Practice saying it out loud in under two minutes.</p>")};
+
+$("#nav").firstChild.classList.add("on");
+</script>
+</body>
+</html>

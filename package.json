@@ -1,0 +1,7 @@
+{
+  "name": "careerlens",
+  "version": "1.0.0",
+  "description": "Resume analysis, career matching and learning paths for students",
+  "scripts": { "start": "npx serve . -l 3000" },
+  "license": "MIT"
+}
